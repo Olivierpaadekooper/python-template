@@ -45,4 +45,20 @@ while beurten > 0:
         print("Gefeliciteerd, u heeft gewonnen!")
         break
 
+    letter = input("raad een letter of het hele woord: ")
+    letter = letter.lower()
+    if letter == woord:
+        print()
+        print("Gefeliciteerd, u heeft gewonnen!")
+        break
+   # ai gebruikt voor een bug fix
+    geradenletters.append(letter)
+    if letter in woord:
+        print("goed geraden")
+    else:
+        print("fout geraden")
+        beurten = beurten - 1
+        print("Beurten over:", beurten)
+        print()
+
 
