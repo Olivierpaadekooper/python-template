@@ -1,7 +1,7 @@
 import random
 
 def toonWoord(woord, geradenletters):
-    resultaat = " "
+    resultaat = ""
     for letter in woord:
         if letter in geradenletters:
             resultaat = resultaat + letter
@@ -29,16 +29,18 @@ beurten = 5
 geradenletters = []
 
 print("galgje") 
-print("je hebt" + str(beurten) + "beurten.")
-print("het woord heeft" + str(len(woord)) + " letters.")
+print("je hebt " + str(beurten) + " beurten.")
+print("het woord heeft " + str(len(woord)) + " letters.")
 print()
 
 while beurten > 0:
     huidigeStand = toonWoord(woord, geradenletters)
     print("woord:", huidigeStand)
     if huidigeStand == woord:
-        print("gefeliciteerd je hebt het woord geraden")
+        print()
+        print("Gefeliciteerd, u heeft gewonnen!")
         break
+        
 
     letter = input("raad een letter: ")
     letter = letter.lower()
@@ -48,7 +50,8 @@ while beurten > 0:
     else  :
         print("fout geraden")
         beurten = beurten - 1
-        print("je hebt nog" + str(beurten) + "beurten over")
+        print("Beurten over:", beurten)
+        print()
 
 if toonWoord(woord,geradenletters) != woord and beurten == 0:
     print("je hebt verloren")
