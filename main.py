@@ -60,7 +60,7 @@ while beurten > 0:
         print("Beurten over:", beurten)
         print()
 
-if toonWoord(woord, geradenletters) ! = woord and         beurten == 0:
+if toonWoord(woord, geradenletters) != woord and beurten == 0:
      print("Je hebt geen beurten meer.")
      print("Los deze som op voor 1 extra beurt.") 
 
