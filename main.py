@@ -26,3 +26,23 @@ woorden = [
 
 woord = random.choice(woorden)
 
+# Spel loopt zolang er beurten zijn
+beurten = 5
+geradenletters = []
+
+print("galgje")
+print("je hebt " + str(beurten) + " beurten.")
+print("het woord heeft " + str(len(woord)) + " letters.")
+print()
+
+# Controleren of de speler gewonnen heeft
+while beurten > 0:
+    # ai gebruikt voor een bug fix
+    huidigeStand = toonWoord(woord, geradenletters)
+    print("woord:", huidigeStand)
+    if huidigeStand == woord:
+        print()
+        print("Gefeliciteerd, u heeft gewonnen!")
+        break
+
+
