@@ -26,7 +26,7 @@ woorden = [
 woord = random.choice(woorden)
 
 beurten = 5
-geradenLetters = []
+geradenletters = []
 
 print("galgje") 
 print("je hebt" + str(beurten) + "beurten.")
