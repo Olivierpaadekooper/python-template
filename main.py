@@ -1,10 +1,56 @@
-#wijziging door mrbijee
-spaargeld = int(input("Hoeveel spaargeld heb je?"))
-scooter = 1500
+import random
 
-if scooter - spaargeld > 500:
-  print("Je kunt beter een baantje gaan zoeken")
-elif scooter - spaargeld <= 0:
-  print("Je hebt geld genoeg om de scooter te kopen!")
-else:
-  print("Je hebt bijna geld genoeg, er is nog een klein beetje tekort")
+def toonWoord(woord, geradenletters):
+    resultaat = " "
+    for letter in woord:
+        if letter in geradenletters:
+            resultaat = resultaat + letter
+        else :
+          resultaat = resultaat + "-"
+
+    return resultaat
+
+woorden = [
+  "informatica",
+  "informatiekunde",
+  "spelletje",
+  "aardigheidje", 
+  "scholier",
+  "fotografie",
+  "waardebepaling",
+  "specialiteit",
+  "verzekering",
+  "universiteit", 
+  "heesterperk"
+  ]
+woord = random.choice(woorden)
+
+beurten = 5
+geradenLetters = []
+
+print("galgje") 
+print("je hebt" + str(beurten) + "beurten.")
+print("het woord heeft" + str(len(woord)) + " letters.")
+print()
+
+while beurten > 0:
+    huidigeStand = toonWoord(woord, geradenletters)
+    print("woord:", huidigeStand)
+    if huidigeStand == woord:
+        print("gefeliciteerd je hebt het woord geraden")
+        break
+
+    letter = input("raad een letter: ")
+    letter = letter.lower()
+    geradenletters.append(letter)
+    if letter in woord:
+        print("goed geraden")
+    else  :
+        print("fout geraden")
+        beurten = beurten - 1
+        print("je hebt nog" + str(beurten) + "beurten over")
+
+if toonWoord(woord,geradenletters) != woord and beurten == 0:
+    print("je hebt verloren")
+    print("het woord was" + woord)
+        
