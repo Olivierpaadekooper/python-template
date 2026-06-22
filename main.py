@@ -42,8 +42,12 @@ while beurten > 0:
         break
         
 
-    letter = input("raad een letter: ")
+    letter = input("raad een letter of het hele woord: ")
     letter = letter.lower()
+    if letter == woord:
+        print()
+        print("Gefeliciteerd, u heeft gewonnen!")
+        break
     geradenletters.append(letter)
     if letter in woord:
         print("goed geraden")
